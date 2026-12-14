@@ -1,0 +1,195 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: "Poppins", sans-serif;
+    color: #222222;
+}
+
+body {
+    display: block;
+}
+
+#all {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #e5e7eb;
+    z-index: 0;
+}
+
+#recenze, #add {
+    width: 320px;
+    height: 100%;
+    background-color: #ffffff;
+    border-left: 1px solid #cccccc;
+    position: fixed;
+    display: none;
+    z-index: 3;
+    top: 0;
+    right: 0;
+    padding: 15px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.close {
+    background-color: #cccccc;
+    border: none;
+    padding: 0;
+    border-radius: 100%;
+    font-weight: 700;
+    cursor: pointer;
+    color: white;
+    width: 30px;
+    height: 30px;
+    display: block;
+    margin-left: auto;
+}
+
+.close:hover {
+    background-color: #dc2626;
+}
+
+.wc {
+    height: 100px;
+    width: 100px;
+    cursor: pointer;
+    z-index: 1;
+    position: relative;
+    background-image: url("wc_icon.png");
+    background-size: 100%;
+    background-repeat: no-repeat;
+    clip-path: polygon(46% 7%, 59% 8%, 68% 12%, 75% 23%, 78% 37%, 74% 53%, 66% 68%, 50% 88%, 41% 78%, 29% 61%, 22% 38%, 24% 23%, 33% 12%);
+}
+
+#prumer {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 10px 0 15px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #dddddd;
+}
+
+#recenze form, #add form {
+    background-color: #f3f4f6;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#recenze label, #add label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#rating {
+    padding: 6px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    background-color: white;
+}
+
+#review, #adresa {
+    width: 100%;
+    min-height: 70px;
+    padding: 8px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+    field-sizing: content;
+    resize: vertical;
+}
+
+.submit {
+    background-color: #17b331;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.submit:hover {
+    background-color: #1ad63a;
+}
+
+.login_msg {
+    background-color: #f3f4f6;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.login_msg a {
+    color: #5c61f7;
+    font-weight: 700;
+}
+
+.recenze_item {
+    background-color: #f3f3f3;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 10px;
+    margin-top: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    word-wrap: break-word;
+    font-size: 14px;
+}
+
+.recenze_item p {
+    margin: 0 0 6px 0;
+}
+
+.recenze_img {
+    max-width: 100%;
+    max-height: 200px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: 4px;
+    margin-top: 5px;
+}
+
+#strankovani {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.stranka_button {
+    background-color: #e5e7eb;
+    color: #222222;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.stranka_button:hover {
+    background-color: #d1d5db;
+}
+
+.stranka_button_active {
+    background-color: #17b331;
+    color: white;
+}
