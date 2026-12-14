@@ -14,9 +14,39 @@
     <title>Document</title>
     <link rel="stylesheet" href="posrek.css">
     <script src="posrek.js" defer></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css">
+	<script type="importmap">
+		{"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"}}
+	</script>
 </head>
 <body>
-    <div id="all"></div>
+    
+	<div id="map"></div>
+	<script type="module">
+        import {LeafletMap, TileLayer, Marker, Circle, Polygon} from 'leaflet';
+		const map = new LeafletMap('map').setView([50.0875, 14.4214], 13);
+        new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+        const marker = new Marker([50.0875, 14.4214]).addTo(map);
+        map.on('click', function (e) {
+            const { lat, lng } = e.latlng;
+
+            document.getElementById('lat').value = lat.toFixed(6);
+            document.getElementById('lng').value = lng.toFixed(6);
+
+            if (marker) {
+                marker.setLatLng(e.latlng);
+            } else {
+                marker = L.marker(e.latlng).addTo(map);
+            }
+        });
+        map.doubleClickZoom.disable(); 
+    </script>
+    <div class="all_wc">
+
+    </div>
     <div class="wc" id="1"></div>
     <div class="wc" id="2"></div>
     <div class="wc" id="3"></div>
@@ -57,9 +87,18 @@
     </div>
     <div id="add">
         <button class="close">x</button>
-        <p></p>
+        <p id="pridat">Přidat wc v okolí</p>
+        <form id="coord-form">
+            <label>Zeměpisná šířka (lat):
+                <input type="text" id="lat" name="lat" readonly />
+            </label>
+            <label>Zeměpisná délka (lng):
+                <input type="text" id="lng" name="lng" readonly />
+            </label>
+            <button type="submit">Odeslat</button>
+        </form>
         <form action="back.php?type=add" method="post" enctype="multipart/form-data">
-            <textarea id="adresa" name="adresa" placeholder="napis adresu zachodu"></textarea>
+            <textarea id="adresa" name="adresa" placeholder="napis adresu wc"></textarea>
             <label for="img_add">Vyber obrázek:</label>
             <input type="file" name="img" id="img_add" accept="image/*">
             <input type="submit" value="submit" class="submit">

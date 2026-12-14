@@ -9,6 +9,8 @@ const strankovani = document.getElementById("strankovani");
 
 let vybrane = [];
 
+
+
 for (let i = 0; i < wc.length; i++) {
     wc[i].onclick = function () {
         let id = wc[i].id;
@@ -77,7 +79,7 @@ for (let i = 0; i < close.length; i++) {
     };
 }
 
-document.getElementById("all").ondblclick = function () {
+document.getElementById("map").ondblclick = function () {
     add_bar.style.display = "block";
     recenze_bar.style.display = "none";
 };
