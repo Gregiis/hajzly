@@ -2,14 +2,6 @@
     session_start();
     include "db.php";
 
-    /*
-    if (!isset($_SESSION["user"])) {
-        header("Location: posrek.php");
-        exit;
-    }
-    */
-    $_SESSION["user"] = "Test";
-
     if (isset($_GET["type"])) {
         if ($_GET["type"] == "review") {
             $wc_id = $_POST["wc_id"];
