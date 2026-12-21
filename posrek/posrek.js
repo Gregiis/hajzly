@@ -1,4 +1,3 @@
-const wc = document.querySelectorAll(".wc");
 const recenze_bar = document.getElementById("recenze");
 const add_bar = document.getElementById("add");
 const close = document.querySelectorAll(".close");
@@ -9,39 +8,34 @@ const strankovani = document.getElementById("strankovani");
 
 let vybrane = [];
 
+function show_reviews(id) {
+    if (wc_id) {
+        wc_id.value = id;
+    }
 
+    vybrane = [];
+    let soucet = 0;
 
-for (let i = 0; i < wc.length; i++) {
-    wc[i].onclick = function () {
-        let id = wc[i].id;
+    for (let i = 0; i < recenze.length; i++) {
+        let recenze_wc = recenze[i].getAttribute("data-wc");
+        let rating = Number(recenze[i].getAttribute("data-rating"));
 
-        if (wc_id) {
-            wc_id.value = id;
+        if (recenze_wc == id) {
+            vybrane.push(recenze[i]);
+            soucet = soucet + rating;
         }
+    }
 
-        vybrane = [];
-        let soucet = 0;
+    if (vybrane.length > 0) {
+        let avg = soucet / vybrane.length;
+        prumer.innerText = "Průměr: " + avg.toFixed(1) + " / 5";
+    } else {
+        prumer.innerText = "Zatím bez hodnocení";
+    }
 
-        for (let j = 0; j < recenze.length; j++) {
-            let recenze_wc = recenze[j].getAttribute("data-wc");
-            let rating = Number(recenze[j].getAttribute("data-rating"));
-
-            if (recenze_wc == id) {
-                vybrane.push(recenze[j]);
-                soucet = soucet + rating;
-            }
-        }
-
-        if (vybrane.length > 0) {
-            let avg = soucet / vybrane.length;
-            prumer.innerText = "Průměr: " + avg.toFixed(1) + " / 5";
-        } else {
-            prumer.innerText = "Zatím bez hodnocení";
-        }
-        show_stranka(1);
-        add_bar.style.display = "none";
-        recenze_bar.style.display = "block";
-    };
+    show_stranka(1);
+    add_bar.style.display = "none";
+    recenze_bar.style.display = "block";
 }
 
 function show_stranka(stranka) {

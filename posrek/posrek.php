@@ -1,10 +1,18 @@
 <?php
     session_start();
     include "db.php";
+    include "dbs.php";
+
     $sql = "SELECT * FROM posrek ORDER BY id DESC";
     $con = $db->prepare($sql);
     $con->execute();
     $data = $con->fetchAll(PDO::FETCH_ASSOC);
+
+    $sql2 = "SELECT * FROM zachody where schvaleno = 1";
+    $con2 = $db2->prepare($sql2);
+    $con2->execute();
+    $data2 = $con2->fetchAll(PDO::FETCH_ASSOC);
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -29,27 +37,41 @@
             maxZoom: 19,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         }).addTo(map);
-        const marker = new Marker([50.0875, 14.4214]).addTo(map);
+        let marker = null;
         map.on('click', function (e) {
             const { lat, lng } = e.latlng;
 
             document.getElementById('lat').value = lat.toFixed(6);
             document.getElementById('lng').value = lng.toFixed(6);
-
             if (marker) {
                 marker.setLatLng(e.latlng);
             } else {
-                marker = L.marker(e.latlng).addTo(map);
+                marker = new Marker(e.latlng).addTo(map);
+                marker.getElement().style.filter = "grayscale(100%)";
             }
         });
-        map.doubleClickZoom.disable(); 
+        map.doubleClickZoom.disable();
+        <?php 
+            foreach ($data2 as $item2) {
+                if (!empty($item2["lat"]) AND !empty($item2["lng"])) {
+                    echo "new Marker([" . $item2['lat'] . ", " . $item2["lng"] . "]).addTo(map).on('click', function() { show_reviews (" . $item2['id'] . ");});";
+                }
+            }
+        ?>
+        const markers = document.querySelectorAll(".leaflet-marker-icon");
+        for (let j = 0; j < markers.length; j++) {
+            markers[j].onclick = function () {
+                for (let k = 0; k < markers.length; k++) {
+                    markers[k].style.filter = "";
+                }
+                markers[j].style.filter = "hue-rotate(140deg)";
+            };
+        }
     </script>
-    <div class="all_wc">
 
-    </div>
-    <div class="wc" id="1"></div>
+    <!--<div class="wc" id="1"></div>
     <div class="wc" id="2"></div>
-    <div class="wc" id="3"></div>
+    <div class="wc" id="3"></div>-->
     <div id="recenze">
         <button class="close">x</button>
         <p id="prumer"></p>
