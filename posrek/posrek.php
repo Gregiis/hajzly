@@ -53,7 +53,7 @@
         map.doubleClickZoom.disable();
         <?php 
             foreach ($data2 as $item2) {
-                if (!empty($item2["lat"]) AND !empty($item2["lng"])) {
+                if (!empty($item2["lat"]) AND !empty($item2["lng"]AND $item2["schvaleno"] = 1)) {
                     echo "new Marker([" . $item2['lat'] . ", " . $item2["lng"] . "]).addTo(map).on('click', function() { show_reviews (" . $item2['id'] . ");});";
                 }
             }
